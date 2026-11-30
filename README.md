@@ -1,0 +1,81 @@
+# next-server-path
+
+`usePathname()` and `useSearchParams()` for the server. Next.js (App Router, 16+) gives a page its `searchParams` as a
+prop, but layouts get no query string, and server components deep in the tree get neither path nor query. This package
+has two parts:
+
+1. **In `proxy.ts`**, `withServerPath(request)` copies the request's path and query into a request header.
+2. **On the server**, `await pathname()` and `await searchParams()` read that header back, in any server component,
+   layout, `generateMetadata` or server action.
+
+```ts
+import { pathname, searchParams } from "next-server-path";
+
+const path = await pathname(); // "/learn/spells", like usePathname()
+const lang = (await searchParams()).get("lang"); // a ReadonlyURLSearchParams, like useSearchParams()
+```
+
+## Setup
+
+The app has to transpile the package, since it ships TypeScript source:
+
+```ts
+// next.config.ts
+const nextConfig: NextConfig = { transpilePackages: ["next-server-path"] };
+```
+
+If the app has no proxy yet, use this one as the whole proxy:
+
+```ts
+// proxy.ts
+export { serverPathProxy as proxy } from "next-server-path/proxy";
+
+// Pages only: not Next's own files, and not files in public/ (anything with an extension).
+export const config = { matcher: ["/((?!_next/|.*\\.[^/]+$).*)"] };
+```
+
+To add it to a proxy you already have, pass the headers it returns as `request: { headers }`. That forwards them to the
+render. A top-level `headers` would send them to the browser instead.
+
+```ts
+import { withServerPath } from "next-server-path/proxy";
+
+export function proxy(request: NextRequest) {
+  const headers = withServerPath(request); // a copy of the request's headers, plus ours
+  headers.set("x-something-else", "…");
+  return NextResponse.next({ request: { headers } });
+  // or: NextResponse.rewrite(url, { request: { headers } })
+}
+```
+
+`withServerPath(request, headers)` adds to a `Headers` object the proxy has already started.
+
+## What you get
+
+This was checked against `usePathname()` / `useSearchParams()` on the same page in a Next 16.4.6 app:
+
+| Case                         | `pathname()` / `searchParams()`                                                     |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| `/a?tag=1&tag=2`             | `/a`; `getAll("tag")` is `["1", "2"]`                                               |
+| `/%C3%A7ay%20x?q=%C3%A7`     | `/%C3%A7ay%20x` (percent-encoded, as `usePathname()` returns it); `get("q")` is `ç` |
+| Proxy rewrites to `/target`  | The address the browser asked for, not `/target`                                    |
+| Client sends `x-server-path` | Overwritten by the proxy                                                            |
+| Server action                | The page the action was called from                                                 |
+| Next's `?_rsc=`              | Never included                                                                      |
+
+`searchParams()` returns Next's own `ReadonlyURLSearchParams`, so `set`, `append`, `delete` and `sort` throw. To build a
+new query, copy it: `new URLSearchParams(await searchParams())`.
+
+Both functions read `headers()`, so the route renders on every request (dynamic). On a route the proxy's matcher
+skips, they throw an error that says so.
+
+## Layouts don't follow client navigation
+
+Next.js keeps a layout across client-side navigations: it renders only the segments that change, even when the query
+string changes. **In a layout, `pathname()` and `searchParams()` are the address the layout was last rendered for.**
+After a `<Link>` from `/a` to `/b`, the root layout still shows `/a`, while the page and `usePathname()` show `/b`.
+
+So in a layout, use them only for values that every navigation keeps (a `?lang=` that all links carry, for example),
+or for things that only matter on the first request. For anything that has to follow navigation, such as an active
+nav item, use `usePathname()` in a client component. Pages, `generateMetadata` and server actions always get the
+current address.
