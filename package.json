@@ -1,6 +1,6 @@
 {
   "name": "next-server-path",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "usePathname() and useSearchParams() for the server: await pathname() / await searchParams() anywhere, layouts included, from a header the proxy sets.",
   "homepage": "https://github.com/AlicanC/next-server-path#readme",
   "bugs": {
