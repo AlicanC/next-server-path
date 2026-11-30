@@ -28,7 +28,7 @@ export function withServerPath(
   return headers;
 }
 
-/** A whole proxy that does only this: `export { serverPathProxy as proxy } from "@warlock/next-server-path/proxy";`. */
+/** A whole proxy that does only this: `export { serverPathProxy as proxy } from "next-server-path/proxy";`. */
 export function serverPathProxy(request: NextRequest): NextResponse {
   return NextResponse.next({ request: { headers: withServerPath(request) } });
 }

@@ -42,7 +42,7 @@ async function read(): Promise<{ pathname: string; query: URLSearchParams }> {
   const raw = (await headers()).get(SERVER_PATH_HEADER);
   if (raw === null) {
     throw new Error(
-      `@warlock/next-server-path: the request has no ${SERVER_PATH_HEADER} header. Call withServerPath() in proxy.ts ` +
+      `next-server-path: the request has no ${SERVER_PATH_HEADER} header. Call withServerPath() in proxy.ts ` +
         "and make sure the proxy's matcher covers this route.",
     );
   }

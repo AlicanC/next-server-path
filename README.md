@@ -1,4 +1,4 @@
-# @warlock/next-server-path
+# next-server-path
 
 `usePathname()` and `useSearchParams()` for the server. Next.js (App Router, 16+) gives a page its `searchParams` as a
 prop, but layouts get no query string, and server components deep in the tree get neither path nor query. This package
@@ -9,7 +9,7 @@ has two parts:
    layout, `generateMetadata` or server action.
 
 ```ts
-import { pathname, searchParams } from "@warlock/next-server-path";
+import { pathname, searchParams } from "next-server-path";
 
 const path = await pathname(); // "/learn/spells", like usePathname()
 const lang = (await searchParams()).get("lang"); // a ReadonlyURLSearchParams, like useSearchParams()
@@ -21,14 +21,14 @@ The app has to transpile the package, since it ships TypeScript source:
 
 ```ts
 // next.config.ts
-const nextConfig: NextConfig = { transpilePackages: ["@warlock/next-server-path"] };
+const nextConfig: NextConfig = { transpilePackages: ["next-server-path"] };
 ```
 
 If the app has no proxy yet, use this one as the whole proxy:
 
 ```ts
 // proxy.ts
-export { serverPathProxy as proxy } from "@warlock/next-server-path/proxy";
+export { serverPathProxy as proxy } from "next-server-path/proxy";
 
 // Pages only: not Next's own files, and not files in public/ (anything with an extension).
 export const config = { matcher: ["/((?!_next/|.*\\.[^/]+$).*)"] };
@@ -38,7 +38,7 @@ To add it to a proxy you already have, pass the headers it returns as `request: 
 render. A top-level `headers` would send them to the browser instead.
 
 ```ts
-import { withServerPath } from "@warlock/next-server-path/proxy";
+import { withServerPath } from "next-server-path/proxy";
 
 export function proxy(request: NextRequest) {
   const headers = withServerPath(request); // a copy of the request's headers, plus ours

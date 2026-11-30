@@ -1,5 +1,5 @@
 {
-  "name": "@warlock/next-server-path",
+  "name": "next-server-path",
   "version": "0.0.0",
   "private": true,
   "description": "usePathname() and useSearchParams() for the server: await pathname() / await searchParams() anywhere, layouts included, from a header the proxy sets.",
