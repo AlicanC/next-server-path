@@ -1,8 +1,8 @@
-import { headers } from "next/headers";
-import { ReadonlyURLSearchParams } from "next/navigation";
-import { INTERNAL_PARAMS, SERVER_PATH_HEADER } from "./header";
+import { headers } from "next/headers.js";
+import { ReadonlyURLSearchParams } from "next/navigation.js";
+import { INTERNAL_PARAMS, SERVER_PATH_HEADER } from "./header.js";
 
-export { SERVER_PATH_HEADER } from "./header";
+export { SERVER_PATH_HEADER } from "./header.js";
 
 /**
  * The page's path, like `usePathname()`, for server components, layouts, `generateMetadata` and server actions (there:

@@ -1,7 +1,7 @@
-import { NextRequest } from "next/server";
-import { describe, expect, it } from "vitest";
-import { SERVER_PATH_HEADER } from "./header";
-import { serverPathProxy, withServerPath } from "./proxy";
+import { describe, expect, it } from "@jest/globals";
+import { NextRequest } from "next/server.js";
+import { SERVER_PATH_HEADER } from "./header.js";
+import { serverPathProxy, withServerPath } from "./proxy.js";
 
 const req = (url: string, headers?: Record<string, string>) => new NextRequest(url, { headers });
 

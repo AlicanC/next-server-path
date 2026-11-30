@@ -1,5 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
-import { INTERNAL_PARAMS, SERVER_PATH_HEADER } from "./header";
+import { NextResponse, type NextRequest } from "next/server.js";
+import { INTERNAL_PARAMS, SERVER_PATH_HEADER } from "./header.js";
 
 /**
  * The request's headers plus the one `pathname()` and `searchParams()` read. Pass the result as

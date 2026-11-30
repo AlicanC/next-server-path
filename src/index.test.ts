@@ -1,10 +1,11 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { SERVER_PATH_HEADER } from "./header";
+import { beforeEach, describe, expect, it, jest } from "@jest/globals";
+import { SERVER_PATH_HEADER } from "./header.js";
 
 let incoming = new Headers();
-vi.mock("next/headers", () => ({ headers: async () => incoming }));
+jest.unstable_mockModule("next/headers.js", () => ({ headers: async () => incoming }));
 
-const { pathname, searchParams } = await import("./index");
+// Imported after the mock is registered, so it gets the mocked next/headers.
+const { pathname, searchParams } = await import("./index.js");
 
 beforeEach(() => {
   incoming = new Headers({

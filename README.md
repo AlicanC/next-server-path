@@ -17,12 +17,7 @@ const lang = (await searchParams()).get("lang"); // a ReadonlyURLSearchParams, l
 
 ## Setup
 
-The app has to transpile the package, since it ships TypeScript source:
-
-```ts
-// next.config.ts
-const nextConfig: NextConfig = { transpilePackages: ["next-server-path"] };
-```
+The package is plain ES modules with type declarations (`dist/`), so the app needs no `transpilePackages`.
 
 If the app has no proxy yet, use this one as the whole proxy:
 
@@ -79,3 +74,17 @@ So in a layout, use them only for values that every navigation keeps (a `?lang=`
 or for things that only matter on the first request. For anything that has to follow navigation, such as an active
 nav item, use `usePathname()` in a client component. Pages, `generateMetadata` and server actions always get the
 current address.
+
+## Development
+
+Node 26.13.1 (`.nvmrc`) and pnpm 12.23.0 (`packageManager`).
+
+```sh
+pnpm install
+pnpm test       # Jest
+pnpm run check  # typecheck (tsrs), lint (oxlint), format check (oxfmt); also the pre-commit hook
+pnpm run build  # dist/: ES modules and .d.ts
+```
+
+CI runs the checks (`.github/workflows/checks.yml`) and Jest (`.github/workflows/test.yml`) in parallel on every pull
+request and every push to `main`.
