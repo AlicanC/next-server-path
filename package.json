@@ -1,0 +1,74 @@
+{
+  "name": "next-server-path",
+  "version": "0.0.0",
+  "description": "usePathname() and useSearchParams() for the server: await pathname() / await searchParams() anywhere, layouts included, from a header the proxy sets.",
+  "homepage": "https://github.com/AlicanC/next-server-path#readme",
+  "bugs": {
+    "url": "https://github.com/AlicanC/next-server-path/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlicanC/next-server-path.git"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.*",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./proxy": {
+      "types": "./dist/proxy.d.ts",
+      "default": "./dist/proxy.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "build": "tsrs -p tsconfig.build.json",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check",
+    "typecheck": "tsrs --noEmit",
+    "lint": "oxlint --type-aware --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "prepublishOnly": "pnpm run build",
+    "changeset": "changeset",
+    "release:version": "changeset version && oxfmt CHANGELOG.md",
+    "release:publish": "changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^2.0.0",
+    "@changesets/cli": "^3.1.0",
+    "@jest/globals": "^30.5.2",
+    "@swc/core": "^1.16.22",
+    "@swc/jest": "^0.2.39",
+    "@types/node": "^26.6.11",
+    "husky": "^9.1.7",
+    "jest": "^30.5.2",
+    "next": "16.4.6",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsrs": "7.1.0-beta.tsrs6"
+  },
+  "peerDependencies": {
+    "next": ">=16"
+  },
+  "engines": {
+    "node": "26.13.1",
+    "pnpm": "12.23.0"
+  },
+  "packageManager": "pnpm@12.23.0"
+}
